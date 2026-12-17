@@ -17,21 +17,30 @@ const copy = document.createElement("p");
 const fetchMultipleApodButton = document.querySelector("#fetchMultipleApod");
 const dateToday = new Date();
 const dateFormatted = dateToday.toISOString().slice(0, 10);
+const dateFormattedForNewApi = dateFormatted.replaceAll("-", "");
 const errMsg = document.createElement("pre");
 
 fetchMultipleApodButton.addEventListener("click", () => {
   fetchMultipleApods();
 });
 
+//https://science.nasa.gov/wp-json/wp/v2/apod-basic/?api_key=DEMO_KEY
 //diese funktion wird ausgeführt wenn die seite fertig geladen wurde (onload)
 async function fetchSingleApod() {
   let singleResp = await fetch(
-    "https://api.nasa.gov/planetary/apod?" +
+    "https://science.nasa.gov/wp-json/wp/v2/apod-basic/?" +
       "api_key=" +
       "BCFopSyeo7rFrjmb6Ecl0yubJ08rEybAE0LsgVN0" +
       "&date=" +
       dateFormatted,
   );
+  // let singleResp = await fetch(
+  //   "https://api.nasa.gov/planetary/apod?" +
+  //     "api_key=" +
+  //     "BCFopSyeo7rFrjmb6Ecl0yubJ08rEybAE0LsgVN0" +
+  //     "&date=" +
+  //     dateFormatted,
+  // );
   console.log(singleResp);
   //prüfen ob der server einen fehler meldet:
   if (!singleResp.ok) {
@@ -83,6 +92,7 @@ async function fetchSingleApod() {
 ////
 function getStartDate() {
   var startDate = document.getElementById("getStartDate").value;
+  var startDate2 = startDate.replaceAll("-", "").slice(2);
   if (startDate < "1995-20-06" || startDate > dateFormatted) {
     alert(
       "The start date must not be lower than 20.06.1995 and not higher than " +
@@ -91,12 +101,13 @@ function getStartDate() {
     );
     throw new Error("apod api startet on 20.June, 1995!");
   } else {
-    return startDate;
+    return startDate2;
   }
 }
 
 function getEndDate() {
   var endDate = document.getElementById("getEndDate").value;
+  var endDate2 = endDate.replaceAll("-", "").slice(2);
   if (endDate > dateFormatted || endDate < "1995-21-06") {
     alert(
       "The end date must not be higher than " +
@@ -105,20 +116,30 @@ function getEndDate() {
     );
     throw new Error("Kid, I can't show you pictures of tomorrow...");
   } else {
-    return endDate;
+    return endDate2;
   }
 }
 
+//https://science.nasa.gov/wp-json/wp/v2/apod-basic?date_from=140901&date_to=140930
 async function fetchMultipleApods() {
   let multipleResp = await fetch(
-    "https://api.nasa.gov/planetary/apod?" +
+    "https://science.nasa.gov/wp-json/wp/v2/apod-basic?" +
       "api_key=" +
       "BCFopSyeo7rFrjmb6Ecl0yubJ08rEybAE0LsgVN0" +
-      "&start_date=" +
+      "&date_from=" +
       getStartDate() +
-      "&end_date=" +
+      "&date_to=" +
       getEndDate(),
   );
+  // let multipleResp = await fetch(
+  //   "https://api.nasa.gov/planetary/apod?" +
+  //     "api_key=" +
+  //     "BCFopSyeo7rFrjmb6Ecl0yubJ08rEybAE0LsgVN0" +
+  //     "&start_date=" +
+  //     getStartDate() +
+  //     "&end_date=" +
+  //     getEndDate(),
+  // );
   //prüfen ob der server einen fehler meldet:
   console.log(multipleResp);
   if (!multipleResp.ok) {
@@ -140,7 +161,7 @@ function useDataMultiple(dataMultipleApods) {
   const display = document.querySelector("#apodDataDisplay");
   let showData = dataMultipleApods
     .map((data) => {
-      const { title, url, media_type, explanation, date, copyright } = data;
+      const { title, hdurl, media_type, explanation, date, copyright } = data;
       //falls bild:
       if (media_type == "image") {
         return `
@@ -151,7 +172,7 @@ function useDataMultiple(dataMultipleApods) {
                 <h3>${title}</h3>
               </div>
               <a href="#modalFullScreen" data-bs-toggle="modal" data-bs-target="#modalFullScreen" data-toggle="modal">
-                <img src="${url}" id="pic" class="rounded img-fluid"></img>
+                <img src="${hdurl}" id="pic" class="rounded img-fluid"></img>
               </a>
               <p>${explanation}</p>
               <p class="text-center text-white">Copyright: ${copyright}</p>
