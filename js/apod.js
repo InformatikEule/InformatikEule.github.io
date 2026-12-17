@@ -191,7 +191,7 @@ function useDataMultiple(dataMultipleApods) {
                 <h3>${title}</h3>
               </div>
               <div class="ratio ratio-16x9">
-                <iframe src="${url}" id="vid" allowfullscreen></iframe>
+                <iframe src="${hdurl}" id="vid" allowfullscreen></iframe>
               </div>
               <p>${explanation}</p>
               <p class="text-center text-white">Copyright: ${copyright}</p>
