@@ -28,11 +28,11 @@ fetchMultipleApodButton.addEventListener("click", () => {
 //diese funktion wird ausgeführt wenn die seite fertig geladen wurde (onload)
 async function fetchSingleApod() {
   let singleResp = await fetch(
-    "https://science.nasa.gov/wp-json/wp/v2/apod-basic/?" +
-      "api_key=" +
-      "BCFopSyeo7rFrjmb6Ecl0yubJ08rEybAE0LsgVN0" +
-      "&date=" +
-      dateFormatted,
+    "https://science.nasa.gov/wp-json/wp/v2/apod-basic/" +
+      //"api_key=" +
+      //"BCFopSyeo7rFrjmb6Ecl0yubJ08rEybAE0LsgVN0" +
+      "261219",
+    //dateFormatted,
   );
   // let singleResp = await fetch(
   //   "https://api.nasa.gov/planetary/apod?" +
@@ -50,9 +50,9 @@ async function fetchSingleApod() {
     let dataSingleApod = await singleResp.json();
     title.textContent = dataSingleApod.title;
     caption.textContent = dataSingleApod.explanation;
-    img.src = dataSingleApod.url;
+    img.src = dataSingleApod.hdurl;
     mediaType.textContent = "Media-Type: " + dataSingleApod.media_type;
-    vid.src = dataSingleApod.url;
+    vid.src = dataSingleApod.hdurl;
     copy.textContent = "Copyright: " + dataSingleApod.copyright;
     errMsg.textContent = `Oops! Unexpected media type detected!
       According to NASA's API docs, we should only get "image" or "video"...
@@ -191,7 +191,7 @@ function useDataMultiple(dataMultipleApods) {
                 <h3>${title}</h3>
               </div>
               <div class="ratio ratio-16x9">
-                <iframe src="${hdurl}" id="vid" allowfullscreen></iframe>
+                <video src="${hdurl}" id="vid" allowfullscreen></video>
               </div>
               <p>${explanation}</p>
               <p class="text-center text-white">Copyright: ${copyright}</p>
