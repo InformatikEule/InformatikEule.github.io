@@ -12,35 +12,32 @@ const caption = document.createElement("p");
 const img = document.createElement("img");
 img.setAttribute("class", "img-fluid");
 const mediaType = document.createElement("p");
-const vid = document.createElement("iframe");
+const vid = document.createElement("video");
 const copy = document.createElement("p");
 const fetchMultipleApodButton = document.querySelector("#fetchMultipleApod");
 const dateToday = new Date();
-const dateFormatted = dateToday.toISOString().slice(0, 10);
-const dateFormattedForNewApi = dateFormatted.replaceAll("-", "");
+const dateFormatted = dateToday.toISOString().replaceAll("-", "").slice(0, 10);
 const errMsg = document.createElement("pre");
 
 fetchMultipleApodButton.addEventListener("click", () => {
   fetchMultipleApods();
 });
 
-//https://science.nasa.gov/wp-json/wp/v2/apod-basic/?api_key=DEMO_KEY
+function getStartDateSingleApod() {
+  var startDateSingleApod = dateToday
+    .toISOString()
+    .replaceAll("-", "")
+    .slice(2, 8);
+  console.log(startDateSingleApod);
+  return startDateSingleApod;
+}
+
 //diese funktion wird ausgeführt wenn die seite fertig geladen wurde (onload)
 async function fetchSingleApod() {
   let singleResp = await fetch(
     "https://science.nasa.gov/wp-json/wp/v2/apod-basic/" +
-      //"api_key=" +
-      //"BCFopSyeo7rFrjmb6Ecl0yubJ08rEybAE0LsgVN0" +
-      "261219",
-    //dateFormatted,
+      +getStartDateSingleApod(),
   );
-  // let singleResp = await fetch(
-  //   "https://api.nasa.gov/planetary/apod?" +
-  //     "api_key=" +
-  //     "BCFopSyeo7rFrjmb6Ecl0yubJ08rEybAE0LsgVN0" +
-  //     "&date=" +
-  //     dateFormatted,
-  // );
   console.log(singleResp);
   //prüfen ob der server einen fehler meldet:
   if (!singleResp.ok) {
@@ -49,7 +46,8 @@ async function fetchSingleApod() {
   } else {
     let dataSingleApod = await singleResp.json();
     title.textContent = dataSingleApod.title;
-    caption.textContent = dataSingleApod.explanation;
+    caption.innerText = dataSingleApod.explanation;
+    //caption.textContent = dataSingleApod.explanation;
     img.src = dataSingleApod.hdurl;
     mediaType.textContent = "Media-Type: " + dataSingleApod.media_type;
     vid.src = dataSingleApod.hdurl;
@@ -131,15 +129,6 @@ async function fetchMultipleApods() {
       "&date_to=" +
       getEndDate(),
   );
-  // let multipleResp = await fetch(
-  //   "https://api.nasa.gov/planetary/apod?" +
-  //     "api_key=" +
-  //     "BCFopSyeo7rFrjmb6Ecl0yubJ08rEybAE0LsgVN0" +
-  //     "&start_date=" +
-  //     getStartDate() +
-  //     "&end_date=" +
-  //     getEndDate(),
-  // );
   //prüfen ob der server einen fehler meldet:
   console.log(multipleResp);
   if (!multipleResp.ok) {
