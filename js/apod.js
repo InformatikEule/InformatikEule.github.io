@@ -47,13 +47,13 @@ async function fetchSingleApod() {
     let rawdataSingleApod = await singleResp.json();
     let dataSingleApod = rawdataSingleApod[0];
     title.textContent = dataSingleApod.title;
-    caption.innerText = dataSingleApod.explanation;
+    caption.innerHTML = dataSingleApod.explanation;
     //caption.textContent = dataSingleApod.explanation;
     img.src = dataSingleApod.hdurl;
     mediaType.textContent = "Media-Type: " + dataSingleApod.media_type;
     vid.src = dataSingleApod.hdurl;
-    copy.textContent = "Copyright: " + dataSingleApod.copyright;
-    errMsg.textContent = `Oops! Unexpected media type detected!
+    copy.innerHTML = "Copyright: " + dataSingleApod.copyright;
+    errMsg.innerHTML = `Oops! Unexpected media type detected!
       According to NASA's API docs, we should only get "image" or "video"...
       But today we got "other".
       We're not saying it's aliens — but it's definitely not our bug.
