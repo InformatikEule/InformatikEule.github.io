@@ -35,8 +35,8 @@ function getStartDateSingleApod() {
 //diese funktion wird ausgeführt wenn die seite fertig geladen wurde (onload)
 async function fetchSingleApod() {
   let singleResp = await fetch(
-    "https://science.nasa.gov/wp-json/wp/v2/apod-basic/" +
-      +getStartDateSingleApod(),
+    "https://science.nasa.gov/wp-json/wp/v2/apod-basic/",
+    //+getStartDateSingleApod(),
   );
   console.log(singleResp);
   //prüfen ob der server einen fehler meldet:
@@ -44,7 +44,8 @@ async function fetchSingleApod() {
     console.log("Error, Status code: " + singleResp.status);
     alert("Error, Server returns status-code: " + singleResp.status);
   } else {
-    let dataSingleApod = await singleResp.json();
+    let rawdataSingleApod = await singleResp.json();
+    let dataSingleApod = rawdataSingleApod[0];
     title.textContent = dataSingleApod.title;
     caption.innerText = dataSingleApod.explanation;
     //caption.textContent = dataSingleApod.explanation;
