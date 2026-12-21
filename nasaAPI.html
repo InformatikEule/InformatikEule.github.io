@@ -24,7 +24,7 @@
 
   <!-- Die Onload function lädt automatisch das aktuelle APOD. Weitere Bilder können manuell geladen werden -->
   <body onload="fetchSingleApod()">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" id="topApodPage">
       <div class="container-fluid">
         <a class="navbar-brand" href="index.html#cards"> Back to Main </a>
       </div>
@@ -61,6 +61,31 @@
                 Send
               </button>
             </p>
+          </div>
+          <!-- how it works button -->
+          <p class="d-inline-flex gap-1">
+            <button
+              class="btn btn-outline-secondary btn-sm"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#collapseExample"
+              aria-expanded="false"
+              aria-controls="collapseExample"
+            >
+              How It Works:
+            </button>
+          </p>
+          <div class="collapse" id="collapseExample">
+            <div class="card card-body bg-dark">
+              <p class="text-start text-white">
+                • Daily Feature: NASA’s Astronomy Picture of the Day loads
+                automatically as soon as you visit the site.
+              </p>
+              <p class="text-start text-white">
+                • Custom Search: Enter a Start Date and End Date to view either
+                a single image or a gallery from a specific timeframe.
+              </p>
+            </div>
           </div>
           <div class="border border-secondary container text-center text-white">
             <h1 class="apod">Astronomy Picture of the Day (APOD):</h1>
